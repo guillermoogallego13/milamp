@@ -1,0 +1,4 @@
+# .dockerignore - lo que no se envía al construir la imagen milamp (P12, apartado 8)
+Dockerfile
+.dockerignore
+*.md

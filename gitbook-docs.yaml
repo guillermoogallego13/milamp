@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: milamp
+  structure:
+    - type: space
+      key: space-milamp
+      title: milamp
+      path: docs
+      default: true
+      content:
+        directory: ./

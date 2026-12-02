@@ -1,0 +1,4 @@
+# Secretos: nunca al repositorio
+.env
+# Copias de la base de datos
+copias/

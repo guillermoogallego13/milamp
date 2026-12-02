@@ -1,0 +1,22 @@
+# docker-compose.yaml - stack milamp en sauron (P12, apartado 10)
+# Segunda forma de despliegue (la primera fue docker run, apartado 8): la imagen
+# se descarga de Docker Hub. Sin ports: npm le llega por la red proxy y lo
+# publica con SSL en https://lamp.casasir.es
+services:
+  milamp:
+    image: guillermoogallego/milamp:1.0
+    container_name: milamp
+    restart: unless-stopped
+    environment:
+      MILAMP_DB_PASS: ${MILAMP_DB_PASS}   # se lee del fichero .env de la carpeta
+    volumes:
+      - milamp-datos:/var/lib/mysql       # datos de MariaDB
+    networks:
+      - proxy
+
+volumes:
+  milamp-datos:
+
+networks:
+  proxy:
+    external: true
